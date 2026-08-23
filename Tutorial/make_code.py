@@ -2,11 +2,15 @@
 """
 make_code.py - bootstrap the FP CA1 submission from the master answers file.
 
+Fetch and run in one shot (no sign-in needed):
+    curl -fsSL https://raw.githubusercontent.com/Prem-Dharshan/20XW98/main/Tutorial/make_code.py |
+      python - 2 3 --run
+
 Usage:
     python make_code.py 2 3            # build submission for Q2 and Q3
     python make_code.py 2 3 --run      # also execute it and write the output txt
     python make_code.py 1 4 --roll 22PW29
-    python make_code.py 2 3 --url https://raw.githubusercontent.com/<user>/<repo>/<branch>/answers.hs
+    python make_code.py 2 3 --url <some other raw url>
     python make_code.py 2 3 --local "haskell answers ca1.hs"
 
 Produces, relative to this script:
@@ -25,6 +29,7 @@ The runner prints exactly what `<Roll>_output.txt` must contain, so:
 from __future__ import annotations
 
 import argparse
+import base64
 import json
 import re
 import string
@@ -33,20 +38,18 @@ import sys
 from pathlib import Path
 
 # ---------------------------------------------------------------------------
-# Secret gist holding the master answers file.
+# Public repo holding the master answers file. Both endpoints below work
+# without signing in.
 #
-# The unpinned /raw/<file> URL is CDN-cached and can serve a stale revision for
-# several minutes after a push, so the default fetch goes through the gist API
-# (never cached, always latest) and only falls back to a revision-pinned raw
-# URL, then to the on-disk cache. Override with --url, or skip the network
-# entirely with --local.
-GIST_ID = "279e0eedb1d6ada999e3dbfd67364095"
-GIST_FILE = "fp_ca1_answers.hs"
-GIST_API = f"https://api.github.com/gists/{GIST_ID}"
-PINNED_RAW_URL = (
-    f"https://gist.githubusercontent.com/Prem-Dharshan/{GIST_ID}/raw/"
-    f"e29ca9b10f98aa6db247276a13c776d1b3c196f1/{GIST_FILE}"
-)
+# raw.githubusercontent.com is CDN-cached and can serve a stale revision for a
+# few minutes after a push, so the default fetch goes through the contents API
+# (never cached, always latest) and falls back to the raw URL, then to the
+# on-disk cache. Override with --url, or skip the network with --local.
+REPO = "Prem-Dharshan/20XW98"
+BRANCH = "main"
+ANSWERS_PATH = "Tutorial/fp_ca1_answers.hs"
+CONTENTS_API = f"https://api.github.com/repos/{REPO}/contents/{ANSWERS_PATH}?ref={BRANCH}"
+RAW_URL = f"https://raw.githubusercontent.com/{REPO}/{BRANCH}/{ANSWERS_PATH}"
 # ---------------------------------------------------------------------------
 
 DEFAULT_ROLL = "22PW29"
@@ -84,7 +87,7 @@ def curl(url: str) -> str | None:
 
 
 def _fetch_raw(url: str | None, local: Path | None) -> str:
-    """--local, then --url, then gist API, then pinned raw URL, then cache."""
+    """--local, then --url, then contents API, then raw URL, then cache."""
     if local is not None:
         if not local.is_file():
             sys.exit(f"error: --local file not found: {local}")
@@ -97,21 +100,25 @@ def _fetch_raw(url: str | None, local: Path | None) -> str:
         CACHE.write_text(text, encoding="utf-8")
         return text
 
-    # Preferred: the gist API, which is never CDN-cached.
-    body = curl(GIST_API)
+    # Preferred: the contents API, which is never CDN-cached.
+    body = curl(CONTENTS_API)
     if body is not None:
         try:
-            entry = json.loads(body)["files"][GIST_FILE]
-            if not entry.get("truncated", False):
-                CACHE.write_text(entry["content"], encoding="utf-8")
-                return entry["content"]
-            print("warning: gist API says the file is truncated.", file=sys.stderr)
-        except (ValueError, KeyError) as exc:
-            print(f"warning: could not read the gist API response ({exc}).", file=sys.stderr)
+            entry = json.loads(body)
+            if entry.get("encoding") == "base64":
+                text = base64.b64decode(entry["content"]).decode("utf-8")
+                CACHE.write_text(text, encoding="utf-8")
+                return text
+            print(
+                f"warning: unexpected contents-API encoding {entry.get('encoding')!r}.",
+                file=sys.stderr,
+            )
+        except (ValueError, KeyError, UnicodeDecodeError) as exc:
+            print(f"warning: could not read the contents API response ({exc}).", file=sys.stderr)
 
-    text = curl(PINNED_RAW_URL)
+    text = curl(RAW_URL)
     if text is not None:
-        print("warning: gist API unavailable; used the pinned raw URL.", file=sys.stderr)
+        print("warning: contents API unavailable; used the raw URL.", file=sys.stderr)
         CACHE.write_text(text, encoding="utf-8")
         return text
 
