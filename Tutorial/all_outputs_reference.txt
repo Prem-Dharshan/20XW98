@@ -1,0 +1,48 @@
+Q1
+a 7
+b 175
+c [4200,960,175,0,0]
+d 5335
+e [600,120]
+f 3
+g 5335
+Q2
+a "Not Found"
+b "Server Error"
+c ["OK","Not Found","Unknown","Internal Server Error","Forbidden"]
+d ["OK","Not Found","Internal Server Error","Forbidden"]
+e [404,500,403]
+f ["404 Not Found","301 Unknown","500 Internal Server Error","403 Forbidden"]
+g [200]
+Q3
+a "DANGER"
+b "41.0C: EXTREME (stay indoors)"
+c ["31.0C: HIGH (drink water)","41.0C: EXTREME (stay indoors)","46.0C: DANGER (stay indoors)"]
+d 2
+e 27.7
+f [31.0,41.0,46.0]
+g ["NORMAL","HIGH","EXTREME","DANGER","FREEZING"]
+Q4
+a True
+b "aeIu"
+c 4
+d "HskllsFn"
+e 0.3333333333333333
+f [1,4,8,12]
+g "aeIu"
+Q5
+a [(60,10),(92,42),(75,25)]
+b 42
+c 3
+d "A"
+e ["F","C","A","B"]
+f [(40,"FAIL"),(60,"PASS"),(92,"PASS"),(75,"PASS")]
+g 267
+Q6
+a [("Ann","Bob"),("Ann","Cy"),("Bob","Cy")]
+b 3
+c [("Ann","Ann"),("Bob","Bob"),("Cy","Cy")]
+d "Ann & Bob"
+e ["Ann & Bob","Ann & Cy","Bob & Cy"]
+f ["Table 1: Ann & Bob","Table 2: Ann & Cy","Table 3: Bob & Cy"]
+g ["Announcing: Ann & Bob","Announcing: Ann & Cy","Announcing: Bob & Cy"]
