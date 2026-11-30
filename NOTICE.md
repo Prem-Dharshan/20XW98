@@ -12,19 +12,11 @@ This repository is released under the **GNU General Public License v3.0 only** (
 
 ## Authorship
 
-This repository was developed with AI assistance. The author directed that work and ran, reviewed and takes responsibility for what is published here. Coursework problems are standard, so some code may resemble solutions published elsewhere.
-
-## Independence
-
-This repository is an independent personal work. PSG College of Technology and its faculty or staff did not author, contribute to, review, sponsor or endorse it. Course names and codes are used only to say which subject the work relates to; see the [academics index](https://github.com/Prem-Dharshan/academics-index).
+This repository was developed with AI assistance. The author directed that work and ran, reviewed and takes responsibility for what is published here. The problems are standard, so some code may resemble solutions published elsewhere.
 
 ## Third-party material
 
 Third-party libraries, datasets, images, fonts and problem statements that may appear here remain under their own licences and owners, and are not covered by this repository's licence.
-
-## Academic integrity
-
-Using this code in your own coursework submissions without attribution may break your institution's academic integrity rules. The licence's attribution requirements do not override those rules.
 
 ## No warranty
 
