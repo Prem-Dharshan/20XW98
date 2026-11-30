@@ -3,7 +3,7 @@
 make_code.py - bootstrap the FP CA1 submission from the master answers file.
 
 Fetch and run in one shot (no sign-in needed):
-    curl -fsSL https://raw.githubusercontent.com/Prem-Dharshan/20XW98/main/Tutorial/make_code.py |
+    curl -fsSL https://raw.githubusercontent.com/Prem-Dharshan/Functional-Programming-Lab/main/Tutorial/make_code.py |
       python - 2 3 --run
 
 Usage:
@@ -45,7 +45,7 @@ from pathlib import Path
 # few minutes after a push, so the default fetch goes through the contents API
 # (never cached, always latest) and falls back to the raw URL, then to the
 # on-disk cache. Override with --url, or skip the network with --local.
-REPO = "Prem-Dharshan/20XW98"
+REPO = "Prem-Dharshan/Functional-Programming-Lab"
 BRANCH = "main"
 ANSWERS_PATH = "Tutorial/fp_ca1_answers.hs"
 CONTENTS_API = f"https://api.github.com/repos/{REPO}/contents/{ANSWERS_PATH}?ref={BRANCH}"

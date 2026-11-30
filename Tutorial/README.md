@@ -10,7 +10,7 @@ Roll number **22PW29**. You get assigned 2 of the 6 questions. This gets you fro
 Everything lives in one **public** repo, so `curl` works with no sign-in:
 
 ```
-https://raw.githubusercontent.com/Prem-Dharshan/20XW98/main/Tutorial/<file>
+https://raw.githubusercontent.com/Prem-Dharshan/Functional-Programming-Lab/main/Tutorial/<file>
 ```
 
 | File | What it is |
@@ -20,12 +20,12 @@ https://raw.githubusercontent.com/Prem-Dharshan/20XW98/main/Tutorial/<file>
 | `fp_ca1_answers.hs` | The master answers. `make_code.py` fetches this itself; you rarely touch it. |
 | `README.md` | This file. |
 
-Browse it at <https://github.com/Prem-Dharshan/20XW98/tree/main/Tutorial> if you'd
+Browse it at <https://github.com/Prem-Dharshan/Functional-Programming-Lab/tree/main/Tutorial> if you'd
 rather click than curl.
 
 > The repo is public so that unauthenticated `curl` works. That means the answers
 > are publicly readable - a deliberate trade for exam-day reliability. Flip it back
-> afterwards with `gh repo edit Prem-Dharshan/20XW98 --visibility private`.
+> afterwards with `gh repo edit Prem-Dharshan/Functional-Programming-Lab --visibility private`.
 
 ---
 
@@ -34,7 +34,7 @@ rather click than curl.
 Say you're assigned **Q2 and Q3**. In an empty folder:
 
 ```bash
-curl -fsSL https://raw.githubusercontent.com/Prem-Dharshan/20XW98/main/Tutorial/make_code.py | python - 2 3 --run
+curl -fsSL https://raw.githubusercontent.com/Prem-Dharshan/Functional-Programming-Lab/main/Tutorial/make_code.py | python - 2 3 --run
 ```
 
 Nothing to save first — it runs straight from the pipe. You get:
